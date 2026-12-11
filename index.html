@@ -335,7 +335,7 @@ body.view-only-mode #pg-tour textarea:disabled{opacity:.85;cursor:default;backgr
     <button type="button" class="lang-btn active" id="langBtnAf" onclick="setLang(&#39;af&#39;)">AF</button>
     <button type="button" class="lang-btn" id="langBtnEn" onclick="setLang(&#39;en&#39;)">EN</button>
   </div>
-  <div class="hdr-ver">v3.41 (11 Des TGCSA Gegradeerde Kampplekke)</div>
+  <div class="hdr-ver">v3.42 (11 Des TGCSA Firestore-Sink)</div>
   <div id="hdrAcct" style="display:none;align-items:center;gap:8px;margin-left:8px;">
     <span id="hdrAcctEmail" style="font-size:.72rem;color:rgba(255,255,255,.85);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
     <button type="button" onclick="appLogout()" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:3px 10px;font-size:.72rem;color:#fff;cursor:pointer;" data-i18n="app.logout">🚪 Teken uit</button>
@@ -1915,6 +1915,7 @@ I18N_REFRESH.push(function(){
     <button class="cs-adm-item" onclick="closeCsAdminMenu();window.openMembersPanel &amp;&amp; window.openMembersPanel()" title="Bestuur wie toegang het (net vir admin)" data-i18n="cs.membersBtn">👥 Lede</button>
     <button class="cs-adm-item" id="resetCampsBtn" data-i18n="cs.resetBtn" data-i18n-title="cs.resetTitle" title="Wis enige plaaslik-gestoorde kampeerdata en gebruik weer die jongste ingeboude databasis (behalwe jou eie bygevoegde plekke)">🔄 Herstel Data</button>
   <button class="cs-adm-item" id="exportCampsBtn" data-i18n="cs.exportBtn" data-i18n-title="cs.exportTitle" title="Laai 'n Excel/CSV-lys af van al jou kampeerplekke (provinsie, dorp, naam, GPS, foon, webwerf)">📊 Voer uit na Excel</button>
+    <button class="cs-adm-item" id="tgcsaMigrateBtn" data-i18n="cs.tgcsaMigrateBtn" data-i18n-title="cs.tgcsaMigrateTitle" title="Skryf die TGCSA-sterre-graderings (Fase 27) na die gedeelde databasis — eenmalig nodig, veilig om weer te druk">🏅 Sinkroniseer TGCSA-graderings</button>
   <label class="cs-adm-item" for="importCampsFile" id="importCampsBtn" data-i18n="cs.importBtn" data-i18n-title="cs.importTitle" title="Voer 'n Excel/CSV-lys van kampeerplekke in — vervang AL die huidige data hiermee (herstelfunksie as iets verkeerd geloop het)">📥 Voer Data In</label>
   <input type="file" id="importCampsFile" accept=".csv,text/csv" style="display:none">
   </div>
@@ -2343,6 +2344,8 @@ Object.assign(I18N.af, {
   'cs.membersBtn': '👥 Lede',
   'cs.resetBtn': '🔄 Herstel Data',
   'cs.resetTitle': 'Wis enige plaaslik-gestoorde kampeerdata en gebruik weer die jongste ingeboude databasis (behalwe jou eie bygevoegde plekke)',
+  'cs.tgcsaMigrateBtn': '🏅 Sinkroniseer TGCSA-graderings',
+  'cs.tgcsaMigrateTitle': "Skryf die TGCSA-sterre-graderings (Fase 27) na die gedeelde databasis — eenmalig nodig, veilig om weer te druk",
   'cs.exportBtn': '📊 Voer uit na Excel',
   'cs.exportTitle': 'Laai \'n Excel/CSV-lys af van al jou kampeerplekke (provinsie, dorp, naam, GPS, foon, webwerf) — geskik om gereeld op te dateer',
   'cs.exported': 'kampeerplekke uitgevoer na CSV ✓',
@@ -2471,6 +2474,10 @@ Object.assign(I18N.af, {
   'cs.resetConfirm': 'Herstel kampeerdata na die jongste ingeboude databasis?\\n\\nJou eie bygevoegde plekke bly. Enige wysigings wat jy op bestaande plekke gemaak het (bv. foonnommer) sal verlore gaan.',
   'cs.resetting': 'Kampeerdata herstel ✓ — herlaai tans...',
   'cs.resetFail': 'Kon nie herstel nie: {err}',
+  'cs.tgcsaMigrateConfirm': 'Skryf die TGCSA-sterre-graderings (25 bestaande + 27 nuwe kampplekke) na die gedeelde databasis?\\n\\nDit raak almal se lys onmiddellik. Veilig om weer te druk as dit ooit onderbreek word.',
+  'cs.tgcsaMigrating': '🏅 Sinkroniseer TGCSA-graderings na die gedeelde databasis...',
+  'cs.tgcsaMigrateDone': '🏅 Klaar — {confident} bestaande kampplekke gradeer, {added} nuwes bygevoeg.',
+  'cs.tgcsaMigrateFail': 'Kon nie sinkroniseer nie: {err}',
   'cs.nameRequired': 'Naam is verpligtend',
   'cs.dupWarning': 'Daar is reeds \'n kampeerterrein genaamd "{name}" in die lys. Wil jy steeds \'n nuwe, aparte inskrywing byvoeg?',
   'cs.saved': '{name} gestoor ✓',
@@ -2496,6 +2503,8 @@ Object.assign(I18N.en, {
   'cs.membersBtn': '👥 Members',
   'cs.resetBtn': '🔄 Reset Data',
   'cs.resetTitle': 'Clear any locally-cached campsite data and use the freshest built-in database again (except your own added places)',
+  'cs.tgcsaMigrateBtn': '🏅 Sync TGCSA gradings',
+  'cs.tgcsaMigrateTitle': 'Write the TGCSA star gradings (Phase 27) to the shared database — needed once, safe to press again',
   'cs.exportBtn': '📊 Export to Excel',
   'cs.exportTitle': 'Download an Excel/CSV list of all your campsites (province, town, name, GPS, phone, website) — handy for regular updates',
   'cs.exported': 'campsites exported to CSV ✓',
@@ -2624,6 +2633,10 @@ Object.assign(I18N.en, {
   'cs.resetConfirm': 'Reset campsite data to the latest built-in database?\\n\\nYour own added places stay. Any edits you made to existing places (e.g. phone number) will be lost.',
   'cs.resetting': 'Campsite data reset ✓ — reloading...',
   'cs.resetFail': 'Could not reset: {err}',
+  'cs.tgcsaMigrateConfirm': 'Write the TGCSA star gradings (25 existing + 27 new campsites) to the shared database?\\n\\nThis affects everyone\'s list immediately. Safe to press again if this is ever interrupted.',
+  'cs.tgcsaMigrating': '🏅 Syncing TGCSA gradings to the shared database...',
+  'cs.tgcsaMigrateDone': '🏅 Done — {confident} existing campsites graded, {added} new ones added.',
+  'cs.tgcsaMigrateFail': 'Could not sync: {err}',
   'cs.nameRequired': 'Name is required',
   'cs.dupWarning': 'There\'s already a campsite called "{name}" in the list. Do you still want to add a new, separate entry?',
   'cs.saved': '{name} saved ✓',
@@ -4520,6 +4533,25 @@ if(window.matchMedia){
         csToast(tr('cs.resetting'));
         setTimeout(function(){ location.reload(); }, 700);
       }catch(e){ csToast(tr('cs.resetFail',{err:e.message})); }
+    });
+  });
+
+  // Push the TGCSA star-gradings (Fase 27) into the shared Firestore
+  // campsites collection -- without this, the new tgcsaGrading field and
+  // the brand-new TGCSA campsite records only ever exist in the shipped
+  // DATA array, which subscribeCampsites() silently overrides the moment
+  // anyone logs in (see migrateTgcsaGrading() for the full explanation).
+  var tgcsaMigBtn = document.getElementById('tgcsaMigrateBtn');
+  if(tgcsaMigBtn) tgcsaMigBtn.addEventListener('click', function(){
+    if(!window.fbIsAdmin || !window.fbIsAdmin()){ alert('Net die admin kan die graderings sinkroniseer.'); return; }
+    gConfirm(tr('cs.tgcsaMigrateConfirm'), function(){
+      csToast(tr('cs.tgcsaMigrating'));
+      if(typeof window.migrateTgcsaGrading !== 'function'){ csToast(tr('cs.tgcsaMigrateFail',{err:'migrateTgcsaGrading ontbreek'})); return; }
+      window.migrateTgcsaGrading().then(function(r){
+        csToast(tr('cs.tgcsaMigrateDone',{confident:r.confident, added:r.added}));
+      }).catch(function(e){
+        csToast(tr('cs.tgcsaMigrateFail',{err:e.message}));
+      });
     });
   });
 
@@ -12354,6 +12386,70 @@ async function migrateIfEmpty(){
   }
 }
 
+var TGCSA_CONFIDENT = [{"naam": "ARENDSRUS", "dorp": "George", "tgcsaGrading": 4, "gps": "-33.930834,22.324690"}, {"naam": "ATKV Buffelspoort", "dorp": "Rustenburg", "tgcsaGrading": 4}, {"naam": "ATKV Eiland", "dorp": "Letsitele", "tgcsaGrading": 3}, {"naam": "Cannon Rock Caravan Park", "dorp": "Canon Rock", "tgcsaGrading": 5}, {"naam": "Dibiki Riversdal", "dorp": "Stilbaai", "tgcsaGrading": 3}, {"naam": "Double Mouth Camping", "dorp": "Morganbay", "tgcsaGrading": 3}, {"naam": "Dwarswegstrandoord", "dorp": "Grootbrak", "tgcsaGrading": 4}, {"naam": "Fairhills Caravan Park", "dorp": "Ramsgate", "tgcsaGrading": 3}, {"naam": "Forever Resorts Blyde Canyon", "dorp": "Graskop", "tgcsaGrading": 3}, {"naam": "Phalaborwa Safari Park", "dorp": "Phalaborwa", "tgcsaGrading": 3}, {"naam": "Forever Resort Tshipisie", "dorp": "Musina", "tgcsaGrading": 3}, {"naam": "George Country Resort", "dorp": "George", "tgcsaGrading": 3}, {"naam": "Hippo Waterfront Camping", "dorp": "Nelspruit", "tgcsaGrading": 3}, {"naam": "Keurbooms Lagoon", "dorp": "Keurboomstrand", "tgcsaGrading": 4}, {"naam": "Klein Paradys", "dorp": "Brits", "tgcsaGrading": 4}, {"naam": "Kleinplaas Holiday Resort", "dorp": "Oudtshoorn", "tgcsaGrading": 4}, {"naam": "Mahai", "dorp": "Bergville", "tgcsaGrading": 2}, {"naam": "Oranjerus resort", "dorp": "Upington", "tgcsaGrading": 4}, {"naam": "Panorama Rest Camp", "dorp": "Graskop", "tgcsaGrading": 3}, {"naam": "Reyneke Park", "dorp": "Bloemfontein", "tgcsaGrading": 3}, {"naam": "Rockview Lodge", "dorp": "Nelspruit", "tgcsaGrading": 3}, {"naam": "Ai-Ais Richtersveld Transfrontier park Sendelingsdrif", "dorp": "Noord-Kaap", "tgcsaGrading": 3}, {"naam": "Mountain Zebra National Park", "dorp": "Cradock", "tgcsaGrading": 3}, {"naam": "TO Strand Beach Resort", "dorp": "Port Edward", "tgcsaGrading": 3}, {"naam": "Karoo Nasionale Park", "dorp": "Beaufort Wes", "tgcsaGrading": 3}];
+var TGCSA_NEW = [{"naam": "SANParks - Kruger National Park - Balule Rest Camp - Caravan & Camping", "dorp": "Kruger Nasionale Park", "provinsie": "Nasionale Parke", "tel": "", "sel": "", "url": "", "info": "sanparksknp@stt.co.za", "gps": "-24.056110,31.729170", "tgcsaGrading": 2}, {"naam": "SANParks - Kruger National Park - Shingwedzi Rest Camp - Caravan & Camping", "dorp": "Kruger Nasionale Park", "provinsie": "Nasionale Parke", "tel": "", "sel": "", "url": "", "info": "sanparksknp@stt.co.za", "gps": "-23.116110,31.432500", "tgcsaGrading": 3}, {"naam": "SANParks-Augrabies National Park - Camping & Caravan", "dorp": "Augrabies Nasionale Park", "provinsie": "Nasionale Parke", "tel": "", "sel": "", "url": "", "info": "karabo.moshoete.@sanparks.org", "gps": "-28.491940,19.953060", "tgcsaGrading": 3}, {"naam": "t/a Kgalagadi Transfronteir Parks-Mata-Mata Caravan and Camping", "dorp": "Kgalagadi Transfrontier Park", "provinsie": "Nasionale Parke", "tel": "", "sel": "", "url": "", "info": "karabo.moshoete.@sanparks.org", "gps": "", "tgcsaGrading": 3}, {"naam": "ATKV Drakensville Resort t/a ATKV Drakensville Resort Caravan and Camping", "dorp": "Bergville", "provinsie": "Natal (KZN)", "tel": "", "sel": "", "url": "", "info": "ferdip@atkv.org.za", "gps": "-28.731000,29.352000", "tgcsaGrading": 3}, {"naam": "ATKV Hartenbos Caravan Park", "dorp": "Hartenbos", "provinsie": "Weskaap", "tel": "", "sel": "", "url": "www.hartenbos.co.za", "info": "delmaine@atkv.org.za", "gps": "-34.117000,22.117000", "tgcsaGrading": 3}, {"naam": "ATKV Klein-Kariba - Caravan and Camping", "dorp": "Bela-Bela", "provinsie": "Limpopo", "tel": "", "sel": "", "url": "www.atkvoorde.co.za", "info": "nadines@atkv.org.za", "gps": "-24.883000,28.283000", "tgcsaGrading": 3}, {"naam": "Forever Resorts - Warmbaths", "dorp": "Belabela", "provinsie": "Limpopo", "tel": "", "sel": "", "url": "", "info": "marketing@foreversa.co.za", "gps": "-24.883000,28.283000", "tgcsaGrading": 3}, {"naam": "Glentana Caravan Park", "dorp": "Mossel Bay", "provinsie": "Weskaap", "tel": "", "sel": "", "url": "www.glentanaresort.co.za", "info": "errol.thysse@gmail.com", "gps": "-34.183000,22.146000", "tgcsaGrading": 4}, {"naam": "Groendal Nature Reserve - Rooikranz Campsites", "dorp": "East London", "provinsie": "Oos Kaap", "tel": "", "sel": "", "url": "", "info": "nosiphiwo.ngcokovane@ecpta.co.za", "gps": "-33.015000,27.912000", "tgcsaGrading": 3}, {"naam": "Jackalberry Ridge", "dorp": "Marloth Park", "provinsie": "Mpumalanga", "tel": "", "sel": "", "url": "www.dreamresorts.co.za", "info": "jbr.gm@dreamresorts.co.za", "gps": "-25.365000,31.785000", "tgcsaGrading": 4}, {"naam": "Lake Grappa Guest Farm Ski School", "dorp": "Kakamas", "provinsie": "Noord Kaap", "tel": "", "sel": "", "url": "", "info": "bookings@lakegrappa.co.za", "gps": "-28.773000,20.615000", "tgcsaGrading": 3}, {"naam": "Medolino Caravan Park", "dorp": "Port Alfred", "provinsie": "Oos Kaap", "tel": "", "sel": "", "url": "www.medolinocaravanpark.co.za", "info": "info@medolinocaravanpark.co.za", "gps": "-33.586000,26.883000", "tgcsaGrading": 4}, {"naam": "Mountain Shadows Camping and Caravaning", "dorp": "Elliot", "provinsie": "Oos Kaap", "tel": "", "sel": "", "url": "", "info": "msh@isat.co.za", "gps": "-31.333000,27.850000", "tgcsaGrading": 3}, {"naam": "Oasis Caravan Park and Chalets", "dorp": "Uvongo", "provinsie": "Natal (KZN)", "tel": "", "sel": "", "url": "www.oasisholidayresort.co.za", "info": "ventershome@gmail.com", "gps": "-30.669200,30.493600", "tgcsaGrading": 3}, {"naam": "Ou Skip Holiday Resort", "dorp": "Melkbosstrand", "provinsie": "Weskaap", "tel": "", "sel": "", "url": "www.ouskip.co.za", "info": "reservations2@ouskip.co.za", "gps": "-33.726000,18.443000", "tgcsaGrading": 3}, {"naam": "Point Caravan Resort", "dorp": "Mossel Bay", "provinsie": "Weskaap", "tel": "", "sel": "", "url": "www.pointresort.co.za", "info": "info@pointresort.co.za", "gps": "-34.183000,22.146000", "tgcsaGrading": 3}, {"naam": "SANParks - Addo Elephant National Park - Addo Rest Camp - Caravan and Camping", "dorp": "Addo", "provinsie": "Oos Kaap", "tel": "", "sel": "", "url": "www.sanparks.org", "info": "rosslee.wagenaar@sanparks.org", "gps": "-33.548000,25.690000", "tgcsaGrading": 3}, {"naam": "SANParks - Knysna Nat Lake Area - Diepwalle - Caravan & Camping", "dorp": "Knysna", "provinsie": "Weskaap", "tel": "", "sel": "", "url": "www.sanparks.org", "info": "grace.valela@sanparks.org", "gps": "-34.036000,23.047000", "tgcsaGrading": 3}, {"naam": "SANParks - Kruger National Park - Punda Maria Rest Camp - Caravan & Camping", "dorp": "Kruger Nasionale Park", "provinsie": "Nasionale Parke", "tel": "", "sel": "", "url": "", "info": "sanparksknp@stt.co.za", "gps": "-22.695560,31.016110", "tgcsaGrading": 2}, {"naam": "SANParks - Tsitsikamma National Park - Storms River Mouth Rest Camp - Caravan and Camping", "dorp": "Tsitsikamma", "provinsie": "Oos Kaap", "tel": "", "sel": "", "url": "www.sanparks.org", "info": "phuti.namethe@sanparks.org", "gps": "-34.021000,23.894000", "tgcsaGrading": 3}, {"naam": "SANParks - Wilderness National Park - Ebb & Flow Rest Camp - Caravan and Camping", "dorp": "Wilderness", "provinsie": "Weskaap", "tel": "", "sel": "", "url": "www.sanparks.org", "info": "moipone.thathane@sanparks.org", "gps": "-33.994000,22.576000", "tgcsaGrading": 3}, {"naam": "Sugarbush Hill Country Cottages", "dorp": "Rustenburg", "provinsie": "Noordwes", "tel": "", "sel": "", "url": "www.sugarbushhill.co.za", "info": "lucinda@sugarbushhill.co.za", "gps": "-25.668000,27.242000", "tgcsaGrading": 4}, {"naam": "Sundowner Caravan Park", "dorp": "Piet Retief", "provinsie": "Mpumalanga", "tel": "", "sel": "", "url": "www.sundownerpietretief.co.za", "info": "admin@sundownerpietretief.co.za", "gps": "-27.007000,30.813000", "tgcsaGrading": 3}, {"naam": "Thomas Baines Nature Reserve Campsites", "dorp": "East London", "provinsie": "Oos Kaap", "tel": "", "sel": "", "url": "", "info": "nosiphiwo.ngcokovane@ecpta.co.za", "gps": "-33.015000,27.912000", "tgcsaGrading": 3}, {"naam": "Pine Lodge Caravan Park", "dorp": "Port Elizabeth", "provinsie": "Oos Kaap", "tel": "", "sel": "", "url": "www.pinelodge.co.za", "info": "ops@pinelodge.co.za", "gps": "-33.961000,25.615000", "tgcsaGrading": 4}, {"naam": "SANParks - Camdeboo National Park - Caravan & Camping", "dorp": "Graaff-Reinet", "provinsie": "Oos Kaap", "tel": "", "sel": "", "url": "www.sanparks.org", "info": "Ayeza.Veldtman@sanparks.org", "gps": "-32.252000,24.531000", "tgcsaGrading": 3}];
+var TGCSA_GPSFIX = [{"naam": "Bushbabies", "dorp": "Dinokeng", "gps": "-25.38463,28.43507"}, {"naam": "DAM KAMP", "dorp": "Dinokeng", "gps": "-25.29419,28.46476"}, {"naam": "Bush 'n Buck private Game Farm", "dorp": "Beesstekraal", "gps": "-25.3742,27.5876"}];
+
+// One-time (but safe to re-run) migration: pushes the TGCSA star-gradings
+// (Fase 27, 11 Des 2026) into the SHARED Firestore campsites collection.
+// Shipping these in DATA alone does nothing for the live/synced app --
+// subscribeCampsites() replaces window.camps wholesale from Firestore the
+// moment a member logs in, so a brand-new DATA field or record is
+// invisible to everyone until it's also written into Firestore itself.
+// Admin-only, like the other full-database actions (Herstel/Voer In/Uit).
+// Safe to click more than once: {merge:true} on an unchanged payload is a
+// no-op, so a partial failure (e.g. a dropped connection) can simply be
+// retried from the start without duplicating or corrupting anything.
+async function migrateTgcsaGrading(){
+  var CH = 450; // Firestore batch write limit is 500 ops
+  var results = { confident: 0, added: 0, gpsFixed: 0, errors: [] };
+
+  // 1) Existing campsites: merge just the tgcsaGrading field (and, for
+  // ARENDSRUS only, its already-broken gps string, fixed as a drive-by)
+  // onto whatever that document currently holds -- never overwrite other
+  // fields a member may have since edited live via "Wysig".
+  for(var i=0;i<TGCSA_CONFIDENT.length;i+=CH){
+    var batch = writeBatch(db);
+    TGCSA_CONFIDENT.slice(i,i+CH).forEach(function(e){
+      var payload = { tgcsaGrading: e.tgcsaGrading };
+      if(e.gps) payload.gps = e.gps;
+      batch.set(doc(db,'campsites', slugId(e.naam, e.dorp)), payload, { merge: true });
+    });
+    await batch.commit();
+    results.confident += TGCSA_CONFIDENT.slice(i,i+CH).length;
+  }
+
+  // 2) Brand-new campsites: full record, merge:true so this is still safe
+  // even if the exact same slug already exists for some other reason.
+  for(var j=0;j<TGCSA_NEW.length;j+=CH){
+    var batch2 = writeBatch(db);
+    TGCSA_NEW.slice(j,j+CH).forEach(function(e){
+      var rec = {
+        naam: e.naam, dorp: e.dorp, provinsie: e.provinsie,
+        tel: e.tel||'', sel: e.sel||'', url: e.url||'', info: e.info||'',
+        gps: e.gps||'', tgcsaGrading: e.tgcsaGrading
+      };
+      batch2.set(doc(db,'campsites', slugId(e.naam, e.dorp)), rec, { merge: true });
+    });
+    await batch2.commit();
+    results.added += TGCSA_NEW.slice(j,j+CH).length;
+  }
+
+  // 3) Three more pre-existing campsites whose gps string was simply
+  // malformed (found while working on this feature, unrelated to TGCSA
+  // itself) -- fixed here too since this migration already needs to run
+  // once to land the grading data; no reason to leave it broken live.
+  var batch3 = writeBatch(db);
+  TGCSA_GPSFIX.forEach(function(e){
+    batch3.set(doc(db,'campsites', slugId(e.naam, e.dorp)), { gps: e.gps }, { merge: true });
+  });
+  await batch3.commit();
+  results.gpsFixed = TGCSA_GPSFIX.length;
+
+  return results;
+}
+window.migrateTgcsaGrading = migrateTgcsaGrading;
+
 function subscribeCampsites(){
   if(unsubCampsites) unsubCampsites();
   unsubCampsites = onSnapshot(collection(db,'campsites'), function(snap){
@@ -13025,9 +13121,11 @@ onAuthStateChanged(auth, async function(user){
     var exportBtn = document.getElementById('exportCampsBtn');
     var importBtn = document.getElementById('importCampsBtn');
     var resetBtn = document.getElementById('resetCampsBtn');
+    var tgcsaMigBtn2 = document.getElementById('tgcsaMigrateBtn');
     if(exportBtn) exportBtn.style.display = isAdmin ? '' : 'none';
     if(importBtn) importBtn.style.display = isAdmin ? '' : 'none';
     if(resetBtn) resetBtn.style.display = isAdmin ? '' : 'none';
+    if(tgcsaMigBtn2) tgcsaMigBtn2.style.display = isAdmin ? '' : 'none';
     var csAdmWrap = document.getElementById('csAdminWrap');
     if(csAdmWrap) csAdmWrap.style.display = isAdmin ? '' : 'none';
   }catch(e){
