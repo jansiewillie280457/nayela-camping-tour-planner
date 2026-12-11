@@ -335,7 +335,7 @@ body.view-only-mode #pg-tour textarea:disabled{opacity:.85;cursor:default;backgr
     <button type="button" class="lang-btn active" id="langBtnAf" onclick="setLang(&#39;af&#39;)">AF</button>
     <button type="button" class="lang-btn" id="langBtnEn" onclick="setLang(&#39;en&#39;)">EN</button>
   </div>
-  <div class="hdr-ver">v3.42 (11 Des TGCSA Firestore-Sink)</div>
+  <div class="hdr-ver">v3.43 (11 Des Lede-eposse Kommapunte)</div>
   <div id="hdrAcct" style="display:none;align-items:center;gap:8px;margin-left:8px;">
     <span id="hdrAcctEmail" style="font-size:.72rem;color:rgba(255,255,255,.85);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
     <button type="button" onclick="appLogout()" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:3px 10px;font-size:.72rem;color:#fff;cursor:pointer;" data-i18n="app.logout">🚪 Teken uit</button>
@@ -13007,8 +13007,13 @@ document.getElementById('fbMailActiveOnly').addEventListener('change', updateMai
 document.getElementById('fbCopyAllBtn').addEventListener('click', async function(){
   if(!window.fbIsAdmin()) return;
   var list = memberMailRecipients(); if(!list.length) return;
-  var ok = await copyTextM(list.join(', '));
-  if(ok) setMailMsg('\u2713 ' + list.length + ' adresse gekopieer. Plak dit in die BCC-veld van jou e-pos.', true);
+  // Joined with semicolons, not commas: Outlook (desktop) by default reads a
+  // comma-separated paste into BCC as ONE long, invalid address ("The
+  // address is not formatted correctly") unless its "commas as separator"
+  // option is switched on -- semicolons always work, in Outlook and in
+  // every other mail client, so there's no reason to risk the comma.
+  var ok = await copyTextM(list.join('; '));
+  if(ok) setMailMsg('\u2713 ' + list.length + ' adresse gekopieer (met kommapunte geskei). Plak dit in die BCC-veld van jou e-pos.', true);
 });
 document.getElementById('fbMailAllBtn').addEventListener('click', async function(){
   if(!window.fbIsAdmin()) return;
@@ -13017,9 +13022,12 @@ document.getElementById('fbMailAllBtn').addEventListener('click', async function
   var subj = encodeURIComponent('NAYELA: ');
   var url = 'mailto:' + encAddrM(me) + '?bcc=' + list.map(encAddrM).join(',') + '&subject=' + subj;
   if(url.length > 1900){
-    var ok = await copyTextM(list.join(', '));
+    // Semicolons, not commas -- see the note on fbCopyAllBtn above: a
+    // comma-separated paste into Outlook's BCC field is read as one
+    // malformed address, semicolons are always safe.
+    var ok = await copyTextM(list.join('; '));
     url = 'mailto:' + encAddrM(me) + '?subject=' + subj;
-    setMailMsg('Die lys is te lank vir een skakel. ' + (ok ? 'Die ' + list.length + ' adresse is gekopieer \u2014 ' : '') + 'plak dit in die BCC-veld van die e-pos wat nou oopmaak.', ok);
+    setMailMsg('Die lys is te lank vir een skakel. ' + (ok ? 'Die ' + list.length + ' adresse is gekopieer (met kommapunte geskei) \u2014 ' : '') + 'plak dit in die BCC-veld van die e-pos wat nou oopmaak.', ok);
   } else {
     setMailMsg('\u2713 Jou e-posprogram maak oop met ' + list.length + (list.length === 1 ? ' lid' : ' lede') + ' in BCC. Maak dit nie oop nie? Gebruik \u201c\ud83d\udccb Kopieer adresse\u201d.', true);
   }
