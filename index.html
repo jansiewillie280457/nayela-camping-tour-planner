@@ -335,7 +335,7 @@ body.view-only-mode #pg-tour textarea:disabled{opacity:.85;cursor:default;backgr
     <button type="button" class="lang-btn active" id="langBtnAf" onclick="setLang(&#39;af&#39;)">AF</button>
     <button type="button" class="lang-btn" id="langBtnEn" onclick="setLang(&#39;en&#39;)">EN</button>
   </div>
-  <div class="hdr-ver">v3.43 (11 Des Lede-eposse Kommapunte)</div>
+  <div class="hdr-ver">v3.44 (15 Des Kieslys Volgorde)</div>
   <div id="hdrAcct" style="display:none;align-items:center;gap:8px;margin-left:8px;">
     <span id="hdrAcctEmail" style="font-size:.72rem;color:rgba(255,255,255,.85);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
     <button type="button" onclick="appLogout()" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:3px 10px;font-size:.72rem;color:#fff;cursor:pointer;" data-i18n="app.logout">🚪 Teken uit</button>
@@ -375,6 +375,26 @@ body.view-only-mode #pg-tour textarea:disabled{opacity:.85;cursor:default;backgr
         </div>
       </div>
 
+      <!-- Tour Planner -->
+      <div class="menu-card" onclick="showPage(&#39;pg-tour&#39;)">
+        <div class="mc-icon blue">🗺</div>
+        <div class="mc-body">
+          <h3 data-i18n="menu.tour.title">Toer Beplanner</h3>
+          <p data-i18n="menu.tour.desc">Beplan jou roete, hou kampeerterrein-koste, brandstof, deposito's en toerlede dop.</p>
+          <span class="mc-badge badge-new" data-i18n="menu.tour.badge">★ Fase 3 — Nuut</span>
+        </div>
+      </div>
+
+      <!-- AI Tour Planner -->
+      <div class="menu-card" onclick="showPage(&#39;pg-aiplan&#39;)">
+        <div class="mc-icon" style="background:#1976d2;">🤖</div>
+        <div class="mc-body">
+          <h3 data-i18n="menu.aiplan.title">AI Toer Beplanner</h3>
+          <p data-i18n="menu.aiplan.desc">Gee vir AI \'n paar dorpe of areas, en \'n voorstel vir jou roete kom kant-en-klaar — jy hou volle beheer om dit te verander of te verwerp.</p>
+          <span class="mc-badge badge-new" data-i18n="menu.aiplan.badge">★ Nuut</span>
+        </div>
+      </div>
+
       <!-- Recommended Campsites (v3.36) -->
       <div class="menu-card" onclick="showPage(&#39;pg-recs&#39;)">
         <div class="mc-icon" style="background:#f9a825;">⭐</div>
@@ -402,26 +422,6 @@ body.view-only-mode #pg-tour textarea:disabled{opacity:.85;cursor:default;backgr
           <h3 data-i18n="menu.fuel.title">Brandstof Berekenaar</h3>
           <p data-i18n="menu.fuel.desc">Hou brandstofstops, koste en verbruik dop. Bekyk jou toer se brandstofgrafiek en totale.</p>
           <span class="mc-badge badge-new" data-i18n="menu.fuel.badge">★ Fase 2 — Nuut</span>
-        </div>
-      </div>
-
-      <!-- Tour Planner -->
-      <div class="menu-card" onclick="showPage(&#39;pg-tour&#39;)">
-        <div class="mc-icon blue">🗺</div>
-        <div class="mc-body">
-          <h3 data-i18n="menu.tour.title">Toer Beplanner</h3>
-          <p data-i18n="menu.tour.desc">Beplan jou roete, hou kampeerterrein-koste, brandstof, deposito's en toerlede dop.</p>
-          <span class="mc-badge badge-new" data-i18n="menu.tour.badge">★ Fase 3 — Nuut</span>
-        </div>
-      </div>
-
-      <!-- AI Tour Planner -->
-      <div class="menu-card" onclick="showPage(&#39;pg-aiplan&#39;)">
-        <div class="mc-icon" style="background:#1976d2;">🤖</div>
-        <div class="mc-body">
-          <h3 data-i18n="menu.aiplan.title">AI Toer Beplanner</h3>
-          <p data-i18n="menu.aiplan.desc">Gee vir AI \'n paar dorpe of areas, en \'n voorstel vir jou roete kom kant-en-klaar — jy hou volle beheer om dit te verander of te verwerp.</p>
-          <span class="mc-badge badge-new" data-i18n="menu.aiplan.badge">★ Nuut</span>
         </div>
       </div>
 
