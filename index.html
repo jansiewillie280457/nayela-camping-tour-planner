@@ -312,14 +312,25 @@ body.view-only-mode #pg-tour textarea:disabled{opacity:.85;cursor:default;backgr
 .side-layout{display:flex;gap:18px;align-items:flex-start;}
 .side-nav{width:200px;flex-shrink:0;position:sticky;top:12px;}
 .side-main{flex:1;min-width:0;}
-#pg-tour .side-nav .tab-bar,#pg-recipes .side-nav .tab-bar,#pg-tips .side-nav .tab-bar{flex-direction:column;flex-wrap:nowrap;gap:4px;margin:0;padding:8px;}
-#pg-tour .side-nav .tab-btn,#pg-recipes .side-nav .tab-btn,#pg-tips .side-nav .tab-btn{flex:none;min-width:0;width:100%;text-align:left;font-size:.88rem;padding:11px 12px;white-space:normal;line-height:1.25;}
+#pg-tour .side-nav .tab-bar,#pg-recipes .side-nav .tab-bar,#pg-tips .side-nav .tab-bar,#pg-tgcsa .side-nav .tab-bar{flex-direction:column;flex-wrap:nowrap;gap:4px;margin:0;padding:8px;}
+#pg-tour .side-nav .tab-btn,#pg-recipes .side-nav .tab-btn,#pg-tips .side-nav .tab-btn,#pg-tgcsa .side-nav .tab-btn{flex:none;min-width:0;width:100%;text-align:left;font-size:.88rem;padding:11px 12px;white-space:normal;line-height:1.25;}
 @media (max-width:760px){
   .side-layout{display:block;}
   .side-nav{width:auto;position:static;margin-bottom:12px;}
-  #pg-tour .side-nav .tab-bar,#pg-recipes .side-nav .tab-bar,#pg-tips .side-nav .tab-bar{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;}
-  #pg-tour .side-nav .tab-btn,#pg-recipes .side-nav .tab-btn,#pg-tips .side-nav .tab-btn{width:auto;flex:0 0 auto;white-space:nowrap;font-size:.8rem;}
+  #pg-tour .side-nav .tab-bar,#pg-recipes .side-nav .tab-bar,#pg-tips .side-nav .tab-bar,#pg-tgcsa .side-nav .tab-bar{flex-direction:row;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  #pg-tour .side-nav .tab-btn,#pg-recipes .side-nav .tab-btn,#pg-tips .side-nav .tab-btn,#pg-tgcsa .side-nav .tab-btn{width:auto;flex:0 0 auto;white-space:nowrap;font-size:.8rem;}
 }
+/* v3.45: TGCSA page tabs + useful website links */
+#pg-tgcsa .tab-bar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px;background:#fff;border-radius:8px;padding:6px;box-shadow:0 1px 6px rgba(0,0,0,.1);}
+#pg-tgcsa .tab-btn{flex:1;min-width:130px;padding:7px 10px;border:none;background:#f5f5f5;border-radius:6px;cursor:pointer;font-size:.75rem;font-weight:600;color:#555;white-space:nowrap;font-family:inherit;touch-action:manipulation;}
+#pg-tgcsa .tab-btn.active{background:linear-gradient(135deg,#4a148c,#6a1b9a);color:#fff;}
+#pg-tgcsa .tab-pane{display:none;}
+#pg-tgcsa .tab-pane.active{display:block;}
+#pg-tgcsa .tl-form{background:#faf5fc;border:1px solid #e1bee7;}
+#pg-tgcsa .tl-form input,#pg-tgcsa .tl-form textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #ccc;border-radius:8px;font-size:16px;font-family:inherit;}
+#pg-tgcsa .tl-card{border-left-color:#6a1b9a;}
+#pg-tgcsa .tl-desc{font-size:.88rem;color:#444;line-height:1.45;margin:4px 0;white-space:pre-line;word-break:break-word;}
+#pg-tgcsa .tl-del{background:#fff;color:#c62828;border-color:#ef9a9a;}
 </style>
 </head>
 <body>
@@ -335,7 +346,7 @@ body.view-only-mode #pg-tour textarea:disabled{opacity:.85;cursor:default;backgr
     <button type="button" class="lang-btn active" id="langBtnAf" onclick="setLang(&#39;af&#39;)">AF</button>
     <button type="button" class="lang-btn" id="langBtnEn" onclick="setLang(&#39;en&#39;)">EN</button>
   </div>
-  <div class="hdr-ver">v3.44 (15 Des Kieslys Volgorde)</div>
+  <div class="hdr-ver">v3.45 (31 Des TGCSA Skakels)</div>
   <div id="hdrAcct" style="display:none;align-items:center;gap:8px;margin-left:8px;">
     <span id="hdrAcctEmail" style="font-size:.72rem;color:rgba(255,255,255,.85);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
     <button type="button" onclick="appLogout()" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:3px 10px;font-size:.72rem;color:#fff;cursor:pointer;" data-i18n="app.logout">🚪 Teken uit</button>
@@ -10009,6 +10020,11 @@ I18N_REFRESH.push(function(){ var p = document.getElementById('pg-recs'); if(p &
     <h2 data-i18n="tgcsa.title">🏅 TGCSA Gegradeerde Kampplekke</h2>
     <div class="date-auto">🏅 <span id="tgcsaCountBadge">0</span></div>
   </div>
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tgcsa-tab="list" onclick="showTgcsaTab('list')" data-i18n="tgcsa.tab.list">🏅 Gegradeerde Kampplekke</button>
+    <button class="tab-btn" data-tgcsa-tab="links" onclick="showTgcsaTab('links')" data-i18n="tgcsa.tab.links">🔗 Nuttige Webtuistes</button>
+  </div>
+  <div class="tab-pane active" id="tgcsa-pane-list">
   <div class="rec-intro" data-i18n-html="tgcsa.intro">Hierdie lys wys kampeerterreine en karavaanparke met 'n amptelike sterre-gradering van die <b>Toerisme Graderingsraad van Suid-Afrika (TGCSA)</b> — die regerings-erkende graderingsliggaam. 'n Gradering hier beteken nie noodwendig dat die plek deur 'n lid aanbeveel is nie; dit is TGCSA se eie onafhanklike beoordeling.</div>
   <div class="rec-tools">
     <input id="tgcsaSearch" type="search" placeholder="Soek naam of dorp…" data-i18n-ph="tgcsa.searchPh" oninput="renderTgcsaPage()">
@@ -10028,6 +10044,29 @@ I18N_REFRESH.push(function(){ var p = document.getElementById('pg-recs'); if(p &
     </select>
   </div>
   <div id="tgcsaList"></div>
+  </div>
+  <div class="tab-pane" id="tgcsa-pane-links">
+    <div class="rec-intro" data-i18n="tlink.intro">Webtuistes met nuttige inligting. Enige lid kan 'n skakel byvoeg, en almal sien dit.</div>
+    <div class="tp-form tl-form">
+      <h3 id="tlFormHead">+ Voeg 'n Webtuiste By</h3>
+      <div class="fg">
+        <div><label for="tlTitle" data-i18n="tlink.lblTitle">Naam van webtuiste</label>
+          <input id="tlTitle" type="text" maxlength="120" data-i18n-ph="tlink.titlePh" placeholder="bv. TGCSA amptelike webtuiste"></div>
+        <div><label for="tlUrl" data-i18n="tlink.lblUrl">Webadres (skakel)</label>
+          <input id="tlUrl" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="2000" data-i18n-ph="tlink.urlPh" placeholder="bv. www.voorbeeld.co.za"></div>
+      </div>
+      <div class="fg" style="grid-template-columns:1fr;">
+        <div><label for="tlDesc" data-i18n="tlink.lblDesc">Watter inligting is daar? (opsioneel)</label>
+          <textarea id="tlDesc" rows="2" maxlength="600" data-i18n-ph="tlink.descPh" placeholder="bv. Hoe die sterre-gradering werk"></textarea></div>
+      </div>
+      <div id="tlSync" style="font-size:.78rem;margin:6px 0 2px;"></div>
+      <div class="btn-row">
+        <button class="btn-tp btn-add" id="tlSaveBtn" onclick="saveTgcsaLink()">💾 Stoor Skakel</button>
+        <button class="btn-tp" id="tlCancelBtn" onclick="resetTgcsaLinkForm()" data-i18n="tlink.cancel" style="display:none;background:#eee;color:#444;">Kanselleer</button>
+      </div>
+    </div>
+    <div id="tgcsaLinkList"></div>
+  </div>
 </div>
 
 <script>
@@ -10195,6 +10234,152 @@ function tgcsaOpenInSearch(id){
 }
 
 I18N_REFRESH.push(function(){ var p = document.getElementById('pg-tgcsa'); if(p && p.classList.contains('active')) renderTgcsaPage(); });
+</script>
+
+<script>
+// ══════════════════════════════════════════════════════
+// v3.45 — 🔗 USEFUL WEBSITES (second tab on the TGCSA page)
+// Shared with all members. Stored in the existing 'tips' collection with
+// cat 'tgcsa-link', so no new Firestore rule is needed; onCloudTips()
+// separates them from the camping tips before those are drawn or cached.
+// ══════════════════════════════════════════════════════
+Object.assign(I18N.af, {
+  'tgcsa.tab.list': '🏅 Gegradeerde Kampplekke',
+  'tgcsa.tab.links': '🔗 Nuttige Webtuistes',
+  'tlink.intro': "Webtuistes met nuttige inligting. Enige lid kan 'n skakel byvoeg, en almal sien dit.",
+  'tlink.headAdd': "+ Voeg 'n Webtuiste By", 'tlink.headEdit': '✏️ Wysig Webtuiste',
+  'tlink.lblTitle': 'Naam van webtuiste', 'tlink.titlePh': 'bv. TGCSA amptelike webtuiste',
+  'tlink.lblUrl': 'Webadres (skakel)', 'tlink.urlPh': 'bv. www.voorbeeld.co.za',
+  'tlink.lblDesc': 'Watter inligting is daar? (opsioneel)', 'tlink.descPh': 'bv. Hoe die sterre-gradering werk',
+  'tlink.save': '💾 Stoor Skakel', 'tlink.saveEdit': '💾 Stoor Veranderinge', 'tlink.cancel': 'Kanselleer',
+  'tlink.open': '🌐 Maak webtuiste oop', 'tlink.edit': '✏️ Wysig', 'tlink.del': '🗑 Verwyder',
+  'tlink.by': 'Bygevoeg deur {who}',
+  'tlink.empty': 'Nog geen webtuistes nie. Voeg die eerste een hierbo by.',
+  'tlink.loading': 'Skakels is nog nie gelaai nie.',
+  'tlink.needTitle': "Voer 'n naam vir die webtuiste in",
+  'tlink.badUrl': "Die webadres lyk nie reg nie. Voorbeeld: www.voorbeeld.co.za",
+  'tlink.dup': 'Hierdie webadres is reeds in die lys',
+  'tlink.saved': 'Skakel gestoor ✓', 'tlink.deleted': 'Skakel verwyder',
+  'tlink.confirmDel': 'Verwyder die skakel "{title}" vir almal?',
+  'tlink.fail': 'Kon nie stoor nie: {msg}',
+  'tlink.offline': '⚠️ Kan nie nou skakels stoor nie: geen verbinding met die gedeelde databasis nie. Kyk of jy aangemeld en aanlyn is.',
+  'tlink.denied': '⚠️ Firebase het toestemming geweier. Die admin moet die Firestore-reël vir "tips" byvoeg.'
+});
+Object.assign(I18N.en, {
+  'tgcsa.tab.list': '🏅 Graded Campsites',
+  'tgcsa.tab.links': '🔗 Useful Websites',
+  'tlink.intro': 'Websites with useful information. Any member can add a link, and everyone sees it.',
+  'tlink.headAdd': '+ Add a Website', 'tlink.headEdit': '✏️ Edit Website',
+  'tlink.lblTitle': 'Website name', 'tlink.titlePh': 'e.g. TGCSA official website',
+  'tlink.lblUrl': 'Web address (link)', 'tlink.urlPh': 'e.g. www.example.co.za',
+  'tlink.lblDesc': 'What information is there? (optional)', 'tlink.descPh': 'e.g. How the star grading works',
+  'tlink.save': '💾 Save Link', 'tlink.saveEdit': '💾 Save Changes', 'tlink.cancel': 'Cancel',
+  'tlink.open': '🌐 Open website', 'tlink.edit': '✏️ Edit', 'tlink.del': '🗑 Remove',
+  'tlink.by': 'Added by {who}',
+  'tlink.empty': 'No websites yet. Add the first one above.',
+  'tlink.loading': 'Links have not loaded yet.',
+  'tlink.needTitle': 'Enter a name for the website',
+  'tlink.badUrl': 'That web address does not look right. Example: www.example.co.za',
+  'tlink.dup': 'This web address is already in the list',
+  'tlink.saved': 'Link saved ✓', 'tlink.deleted': 'Link removed',
+  'tlink.confirmDel': 'Remove the link "{title}" for everyone?',
+  'tlink.fail': 'Could not save: {msg}',
+  'tlink.offline': '⚠️ Links cannot be saved right now: no connection to the shared database. Check that you are logged in and online.',
+  'tlink.denied': '⚠️ Firebase denied permission. The admin must add the Firestore rule for "tips".'
+});
+
+var TGCSA_LINK_CAT = 'tgcsa-link';
+var tgcsaLinks = [], tgcsaLinkEditId = null, tgcsaLinkBusy = false;
+
+function showTgcsaTab(tab){
+  document.querySelectorAll('#pg-tgcsa .tab-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.tgcsaTab === tab); });
+  document.querySelectorAll('#pg-tgcsa .tab-pane').forEach(function(p){ p.classList.toggle('active', p.id === 'tgcsa-pane-' + tab); });
+  if(tab === 'links') renderTgcsaLinks();
+}
+// Only http(s) addresses are ever accepted or made clickable.
+function tgcsaLinkUrl(raw){
+  var u = String(raw || '').trim();
+  if(!u || /\s/.test(u)) return '';
+  if(!/^[a-z][a-z0-9+.\-]*:\/\//i.test(u)) u = 'https://' + u;
+  try{
+    var x = new URL(u);
+    if((x.protocol !== 'https:' && x.protocol !== 'http:') || x.username || x.password || !/^[^.]+(\.[^.]+)+$/.test(x.hostname)) return '';
+    return x.href;
+  }catch(e){ return ''; }
+}
+function setTgcsaLinks(arr){
+  tgcsaLinks = arr.slice().sort(function(a,b){ return String(a.title||'').localeCompare(String(b.title||'')); });
+  // The link being edited was removed by someone else: don't bring it back.
+  if(tgcsaLinkEditId && !tgcsaLinks.some(function(l){ return l.id === tgcsaLinkEditId; })) resetTgcsaLinkForm();
+  renderTgcsaLinks();
+}
+function renderTgcsaLinkForm(){
+  document.getElementById('tlFormHead').textContent = tr(tgcsaLinkEditId ? 'tlink.headEdit' : 'tlink.headAdd');
+  document.getElementById('tlSaveBtn').textContent = tr(tgcsaLinkEditId ? 'tlink.saveEdit' : 'tlink.save');
+  document.getElementById('tlCancelBtn').style.display = tgcsaLinkEditId ? '' : 'none';
+}
+function renderTgcsaLinks(){
+  var el = document.getElementById('tgcsaLinkList'); if(!el) return;
+  renderTgcsaLinkForm();
+  var st = (window._tipsSync || {}).state, note = document.getElementById('tlSync');
+  note.style.color = '#b00';
+  note.textContent = st === 'denied' ? tr('tlink.denied') : (st === 'ok' ? '' : tr('tlink.offline'));
+  if(!tgcsaLinks.length){
+    el.innerHTML = '<div class="rec-empty">'+esc(tr(tipsCloudActive ? 'tlink.empty' : 'tlink.loading'))+'</div>'; return;
+  }
+  el.innerHTML = tgcsaLinks.map(function(l){
+    var url = tgcsaLinkUrl(l.url), id = esc(l.id);
+    return '<div class="rec-card tl-card"><h3>'+esc(l.title)+'</h3>'
+      + (l.desc ? '<div class="tl-desc">'+esc(l.desc)+'</div>' : '')
+      + '<div class="rec-row" style="color:#666;">'+esc(l.url)+'</div>'
+      + (l.addedBy ? '<div class="rec-row" style="color:#888;font-size:.76rem;">'+esc(tr('tlink.by',{who:l.addedBy.split('@')[0]}))+'</div>' : '')
+      + '<div class="rec-btns">'
+      + (url ? '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+tr('tlink.open')+'</a>' : '')
+      + (tipCanDelete(l.addedBy) ? '<button type="button" data-id="'+id+'" onclick="editTgcsaLink(this.dataset.id)">'+tr('tlink.edit')+'</button>'
+          + '<button type="button" class="tl-del" data-id="'+id+'" onclick="deleteTgcsaLink(this.dataset.id)">'+tr('tlink.del')+'</button>' : '')
+      + '</div></div>';
+  }).join('');
+}
+function resetTgcsaLinkForm(){
+  tgcsaLinkEditId = null;
+  ['tlTitle','tlUrl','tlDesc'].forEach(function(i){ document.getElementById(i).value = ''; });
+  renderTgcsaLinkForm();
+}
+function editTgcsaLink(id){
+  var l = tgcsaLinks.find(function(x){ return x.id === id; }); if(!l) return;
+  tgcsaLinkEditId = id;
+  document.getElementById('tlTitle').value = l.title || '';
+  document.getElementById('tlUrl').value = l.url || '';
+  document.getElementById('tlDesc').value = l.desc || '';
+  renderTgcsaLinkForm();
+  document.getElementById('tlFormHead').scrollIntoView({block:'center'});
+}
+function saveTgcsaLink(){
+  if(tgcsaLinkBusy) return;
+  var title = document.getElementById('tlTitle').value.trim();
+  var url = tgcsaLinkUrl(document.getElementById('tlUrl').value);
+  var desc = document.getElementById('tlDesc').value.trim();
+  if(!title){ toast(tr('tlink.needTitle')); return; }
+  if(!url){ toast(tr('tlink.badUrl')); return; }
+  if(tgcsaLinks.some(function(l){ return l.id !== tgcsaLinkEditId && tgcsaLinkUrl(l.url) === url; })){ toast(tr('tlink.dup')); return; }
+  if(!tipsCloudActive || typeof window.fbSaveTip !== 'function'){ toast(tr('tlink.offline')); return; }
+  var old = tgcsaLinks.find(function(x){ return x.id === tgcsaLinkEditId; });
+  var rec = Object.assign({ id: 'l'+Date.now()+Math.floor(Math.random()*1000), addedBy: tipMyEmail(), created: new Date().toISOString() },
+                          old || {}, { cat: TGCSA_LINK_CAT, title: title, url: url, desc: desc });
+  var btn = document.getElementById('tlSaveBtn');
+  tgcsaLinkBusy = true; btn.disabled = true;
+  window.fbSaveTip(rec).then(function(){ resetTgcsaLinkForm(); toast(tr('tlink.saved')); })
+    .catch(function(e){ toast(tr('tlink.fail',{msg:e.message})); })   // typed text stays in the form
+    .then(function(){ tgcsaLinkBusy = false; btn.disabled = false; });
+}
+function deleteTgcsaLink(id){
+  var l = tgcsaLinks.find(function(x){ return x.id === id; }); if(!l) return;
+  gConfirm(tr('tlink.confirmDel',{title:l.title}), function(){
+    window.fbDeleteTip(id).then(function(){ toast(tr('tlink.deleted')); })
+      .catch(function(e){ toast(tr('tlink.fail',{msg:e.message})); });
+  });
+}
+I18N_REFRESH.push(renderTgcsaLinks);
 </script>
 
 <div class="page" id="pg-road">
@@ -11100,10 +11285,15 @@ function setTipsSyncStatus(state, msg){
   else if(state === 'denied'){ el.style.color = '#b00'; el.textContent = tr('tips.sync.denied'); }
   else if(state === 'error'){ el.style.color = '#b26a00'; el.textContent = tr('tips.sync.error', {err: msg || ''}); }
   else { el.style.color = '#777'; el.textContent = tr('tips.sync.local'); }
+  if(typeof renderTgcsaLinks === 'function') renderTgcsaLinks();
 }
 window.setTipsSyncStatus = setTipsSyncStatus;
 window.onCloudTips = function(arr){
   tipsCloudActive = true;
+  // v3.45: website links of the TGCSA page share this collection -- take
+  // them out first so they never show, count or get cached as tips.
+  setTgcsaLinks(arr.filter(function(t){ return t.cat === TGCSA_LINK_CAT; }));
+  arr = arr.filter(function(t){ return t.cat !== TGCSA_LINK_CAT; });
   tipsCustom = arr.slice().sort(function(a,b){ return String(a.created||'').localeCompare(String(b.created||'')); });
   try{ localStorage.setItem('nayela_tips_custom', JSON.stringify(tipsCustom)); }catch(e){}
   renderCustomTips(); updateTipsOwnBadge(); setTipsSyncStatus('ok');
@@ -13186,7 +13376,7 @@ document.addEventListener('DOMContentLoaded', function(){
   // Move each page's tab bar into a left-hand column; the rest of the page
   // (after the header) goes into the right-hand column. Same elements, same
   // ids and handlers -- only their position on the screen changes.
-  ['pg-tour','pg-recipes','pg-tips'].forEach(function(id){
+  ['pg-tour','pg-recipes','pg-tips','pg-tgcsa'].forEach(function(id){
     var pg=document.getElementById(id); if(!pg) return;
     var bar=pg.querySelector(':scope > .tab-bar'); var hdr=pg.querySelector(':scope > .page-hdr');
     if(!bar || !hdr) return;
