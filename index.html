@@ -346,7 +346,7 @@ body.view-only-mode #pg-tour textarea:disabled{opacity:.85;cursor:default;backgr
     <button type="button" class="lang-btn active" id="langBtnAf" onclick="setLang(&#39;af&#39;)">AF</button>
     <button type="button" class="lang-btn" id="langBtnEn" onclick="setLang(&#39;en&#39;)">EN</button>
   </div>
-  <div class="hdr-ver">v3.47 (1 Jan Zambië-kaart + Gesluit)</div>
+  <div class="hdr-ver">v3.48 (2 Jan GPS-plot fiks)</div>
   <div id="hdrAcct" style="display:none;align-items:center;gap:8px;margin-left:8px;">
     <span id="hdrAcctEmail" style="font-size:.72rem;color:rgba(255,255,255,.85);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
     <button type="button" onclick="appLogout()" style="background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:3px 10px;font-size:.72rem;color:#fff;cursor:pointer;" data-i18n="app.logout">🚪 Teken uit</button>
@@ -2764,10 +2764,19 @@ function parseGPS(str){
   str = String(str).trim();
   if(!str) return null;
 
-  // Fast path: plain "lat,lon" decimal -- identical behaviour to before.
+  // Fast path: plain "lat,lon" decimal -- identical behaviour to before,
+  // but now tolerant of harmless trailing junk after the number (e.g. a
+  // stray "(" left over from a half-pasted "(Town, Country)" suffix, or
+  // other trailing text) as long as each half still STARTS with a valid
+  // signed decimal. Previously this required the WHOLE half to be
+  // nothing but the number, so e.g. "-17.8839, 23.3820 (" failed to parse
+  // at all and the new campsite's pin silently never appeared on the map.
   var simpleParts = str.split(/[,;]/);
-  if(simpleParts.length>=2 && /^\s*-?\d+(?:\.\d+)?\s*$/.test(simpleParts[0]) && /^\s*-?\d+(?:\.\d+)?\s*$/.test(simpleParts[1])){
-    var a=parseFloat(simpleParts[0]), b=parseFloat(simpleParts[1]);
+  var NUM_LEAD_RE = /^\s*(-?\d+(?:\.\d+)?)/;
+  var lead0 = simpleParts[0] && simpleParts[0].match(NUM_LEAD_RE);
+  var lead1 = simpleParts[1] && simpleParts[1].match(NUM_LEAD_RE);
+  if(simpleParts.length>=2 && lead0 && lead1){
+    var a=parseFloat(lead0[1]), b=parseFloat(lead1[1]);
     if((a>0 && b<0) || Math.abs(a)>90){ var t=a; a=b; b=t; }
     // Every place this app covers sits below the equator, so a positive
     // latitude here is always a missing minus sign, never a genuine
